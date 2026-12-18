@@ -103,7 +103,7 @@ export default async function PortalOrderPage({ params, searchParams }: PageProp
               <h2 id="order-progress" className="text-base font-semibold">
                 Статус заказа
               </h2>
-              <AutoRefresh />
+              <AutoRefresh intervalMs={3000} />
             </div>
             <OrderProgress status={order.status} history={history} />
           </section>

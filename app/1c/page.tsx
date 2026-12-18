@@ -59,7 +59,7 @@ export default async function Page({ searchParams }: PageProps<"/1c">) {
 
   return (
     <section>
-      <OnecTitle aside={<AutoRefresh label="Список обновляется автоматически" className="text-[12px] text-onec-muted" />}>
+      <OnecTitle aside={<AutoRefresh intervalMs={3000} label="Список обновляется автоматически" className="text-[12px] text-onec-muted" />}>
         Заказы клиентов
       </OnecTitle>
 
