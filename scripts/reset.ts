@@ -14,8 +14,8 @@ async function main() {
 
     await sql.begin(async (tx) => {
       // Пользователи сайта: демо-домен + все, у кого есть профиль. Посторонние записи auth не трогаем.
-      await tx`
-        delete from auth.users
+      const users = await tx<{ id: string }[]>`
+        select id from auth.users
         where email like ${"%@" + DEMO_EMAIL_DOMAIN}
            or id in (select id from public.profiles)
       `;
@@ -37,6 +37,10 @@ async function main() {
           public.onec_settings
         cascade
       `;
+      // Сначала таблицы (на auth.users ссылаются companies.reviewed_by, orders.user_id), затем пользователи.
+      if (users.length > 0) {
+        await tx`delete from auth.users where id = any(${users.map((u) => u.id)}::uuid[])`;
+      }
       await tx`alter sequence public.order_number_seq restart with 1001`;
       await tx`alter sequence public.onec_counterparty_seq restart with 318`;
       await tx`alter sequence public.onec_order_seq restart with 4217`;
