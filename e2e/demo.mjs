@@ -1,10 +1,10 @@
-/* Сквозной сценарий демо (SPEC §10). Запуск: node e2e/demo.cjs [baseUrl] */
-const { chromium } = require("playwright");
-const fs = require("node:fs");
-const path = require("node:path");
+/* Сквозной сценарий демо (SPEC §10). Запуск: node e2e/demo.mjs [baseUrl] */
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
 
 const BASE = (process.argv[2] || process.env.DEMO_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-const OUT = path.join(__dirname, "..", "test-results", "demo");
+const OUT = path.join(import.meta.dirname, "..", "test-results", "demo");
 const stamp = Date.now().toString().slice(-6);
 const EMAIL = `technodom-${stamp}@altair-demo.com`;
 const PASSWORD = `Demo-${stamp}!a`;

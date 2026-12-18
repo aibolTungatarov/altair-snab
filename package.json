@@ -14,7 +14,7 @@
     "check:rls": "tsx scripts/check-rls.ts",
     "check:env": "tsx scripts/check-env.ts",
     "smoke:exchange": "tsx scripts/exchange-smoke.ts",
-    "e2e:demo": "node e2e/demo.cjs"
+    "e2e:demo": "node e2e/demo.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
