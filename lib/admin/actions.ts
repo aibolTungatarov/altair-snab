@@ -23,7 +23,7 @@ const DB_ERROR = "Не удалось сохранить изменения. П�
 export type OneCSyncInfo = { onecOk: boolean; onecMessage: string; logId: string | null };
 
 const ONEC_DELAYED =
-  "Передача контрагента в 1С задерживается — повторите из журнала обмена или из карточки партнёра";
+  "Передача контрагента в 1С задерживается — повторите из журнала обмена";
 
 function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Проверьте введённые данные";

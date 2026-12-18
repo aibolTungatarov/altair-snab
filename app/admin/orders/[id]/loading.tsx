@@ -6,7 +6,7 @@ export default function AdminOrderLoading() {
     <div role="status" aria-label="Загрузка">
       <Skeleton className="mb-3 h-4 w-40" />
       <HeaderSkeleton withActions />
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex flex-col gap-6">
           <Skeleton className="h-80 rounded-lg" />
           <Skeleton className="h-56 rounded-lg" />

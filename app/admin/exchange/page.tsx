@@ -239,14 +239,17 @@ function RetryChain({
               href={buildHref(PATH, params, { log: item.id })}
               scroll={false}
               aria-current={current ? "true" : undefined}
-              className="flex items-center gap-3 px-3 py-2 text-[13px] hover:bg-muted/50"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-[13px] hover:bg-muted/50"
             >
               <span className="w-20 shrink-0 font-medium">Попытка {item.attempt}</span>
               <span className="tabular w-36 shrink-0 text-muted-foreground">
                 {formatDateTime(item.created_at, { withSeconds: true })}
               </span>
               <HttpStatus status={item.response_status} />
-              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{item.error_message ?? ""}</span>
+              <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:block">
+                {item.error_message ?? ""}
+              </span>
+              <span className="flex-1 sm:hidden" aria-hidden="true" />
               <StatusBadge kind="log" status={item.status} size="sm" />
             </Link>
           </li>

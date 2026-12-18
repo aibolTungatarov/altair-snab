@@ -41,6 +41,17 @@ function fail(context: string, error: { message: string } | null): never {
   throw new Error(`${context}: ${error?.message ?? "неизвестная ошибка"}`);
 }
 
+/** Страница за пределами выборки: PostgREST отвечает PGRST103 (416). */
+function isRangeError(error: { code?: string } | null): boolean {
+  return error?.code === "PGRST103";
+}
+
+/** Общее число строк таблицы — для пагинации, когда запрошена страница за пределами выборки. */
+async function countRows(table: "orders" | "products" | "exchange_log"): Promise<number> {
+  const { count } = await createAdminClient().from(table).select("id", { count: "exact", head: true });
+  return count ?? 0;
+}
+
 /* ===== Время в часовом поясе проекта ===== */
 
 /** Начало текущих суток в TIMEZONE проекта и начало окна «7 дней» (включая сегодня), ISO. */
@@ -360,6 +371,7 @@ export async function listOrders(filters: {
   if (filters.exchange) query = query.eq("exchange_status", filters.exchange);
   if (filters.q) query = query.or(`number.ilike.*${filters.q}*,onec_number.ilike.*${filters.q}*`);
   const { data, error, count } = await query;
+  if (isRangeError(error)) return { rows: [], total: await countRows("orders") };
   if (error) fail("Не удалось загрузить заказы", error);
   return { rows: (data ?? []) as unknown as OrderListRow[], total: count ?? 0 };
 }
@@ -443,6 +455,7 @@ export async function listProducts(filters: {
   if (filters.categoryId) query = query.eq("category_id", filters.categoryId);
   if (filters.q) query = query.or(`name.ilike.*${filters.q}*,sku.ilike.*${filters.q}*,brand.ilike.*${filters.q}*`);
   const { data, error, count } = await query;
+  if (isRangeError(error)) return { rows: [], total: await countRows("products") };
   if (error) fail("Не удалось загрузить товары", error);
   return { rows: (data ?? []) as unknown as ProductListRow[], total: count ?? 0 };
 }
@@ -509,6 +522,7 @@ export async function listExchangeLog(filters: {
   if (filters.operation) query = query.eq("operation", filters.operation);
   if (filters.status) query = query.eq("status", filters.status);
   const { data, error, count } = await query;
+  if (isRangeError(error)) return { rows: [], total: await countRows("exchange_log") };
   if (error) fail("Не удалось загрузить журнал обмена", error);
   return { rows: (data ?? []) as ExchangeListRow[], total: count ?? 0 };
 }

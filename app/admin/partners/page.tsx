@@ -21,7 +21,7 @@ import {
   type CompanyDetails,
   type CompanyListRow,
 } from "@/lib/admin/queries";
-import { COMPANY_STATUSES, COMPANY_STATUS_META, EXCHANGE_OPERATION_LABELS, type ExchangeOperation } from "@/lib/constants";
+import { COMPANY_STATUSES, EXCHANGE_OPERATION_LABELS, type ExchangeOperation } from "@/lib/constants";
 import { formatDate, formatDateTime, formatPercent, formatPhone } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Партнёры" };
@@ -189,7 +189,6 @@ export default async function AdminPartnersPage({ searchParams }: PageProps<"/ad
 
 function PartnerCard({ details }: { details: CompanyDetails }) {
   const { company, contact, reviewer, logs, ordersCount } = details;
-  const statusMeta = COMPANY_STATUS_META[company.status];
 
   return (
     <div className="flex flex-col">
@@ -260,7 +259,6 @@ function PartnerCard({ details }: { details: CompanyDetails }) {
       <SheetSection title="Рассмотрение">
         <InfoList
           items={[
-            { label: "Статус", value: statusMeta.label },
             { label: "Дата решения", value: company.reviewed_at ? formatDateTime(company.reviewed_at) : "—" },
             { label: "Кто рассмотрел", value: reviewer ?? "—" },
             {

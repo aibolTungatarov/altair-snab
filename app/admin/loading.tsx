@@ -6,7 +6,7 @@ export default function AdminDashboardLoading() {
     <div role="status" aria-label="Загрузка">
       <HeaderSkeleton />
       <StatsSkeleton />
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="rounded-lg border bg-card">
           <div className="h-11 border-b" />
           {Array.from({ length: 8 }, (_, index) => (

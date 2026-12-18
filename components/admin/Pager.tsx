@@ -33,12 +33,14 @@ export function Pager({ pathname, searchParams, page, pageSize, total }: PagerPr
       <p className="tabular">
         {total === 0
           ? "Нет записей"
+          : from > total
+            ? `Страница ${page} пуста: всего записей ${formatNumber(total)}`
           : `Показаны ${formatNumber(from)}–${formatNumber(to)} из ${formatNumber(total)}`}
       </p>
-      {pages > 1 ? (
+      {pages > 1 || page > 1 ? (
         <div className="flex items-center gap-2">
           <Link
-            href={href(page - 1)}
+            href={href(Math.min(page - 1, pages))}
             aria-disabled={page <= 1}
             tabIndex={page <= 1 ? -1 : undefined}
             className={cn(linkClass, page <= 1 && disabledClass)}
@@ -46,9 +48,11 @@ export function Pager({ pathname, searchParams, page, pageSize, total }: PagerPr
             <ChevronLeft className="size-4" aria-hidden="true" />
             Назад
           </Link>
-          <span className="tabular px-1 text-foreground">
-            {page} из {pages}
-          </span>
+          {page <= pages ? (
+            <span className="tabular px-1 text-foreground">
+              {page} из {pages}
+            </span>
+          ) : null}
           <Link
             href={href(page + 1)}
             aria-disabled={page >= pages}
