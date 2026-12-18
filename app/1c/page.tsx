@@ -23,7 +23,7 @@ import { listOnecOrders } from "@/lib/onec/queries";
 import { cn } from "@/lib/utils";
 import type { OnecOrderStatus } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Заказы клиентов" };
+export const metadata: Metadata = { title: { absolute: "Заказы клиентов — Эмулятор 1С" } };
 
 function isStatus(value: unknown): value is OnecOrderStatus {
   return typeof value === "string" && (ONEC_ORDER_STATUSES as string[]).includes(value);

@@ -155,7 +155,6 @@ export const EXCHANGE_SOURCE_LABELS: Record<"portal" | "1c" | "admin", string> =
 };
 
 export const EXCHANGE_ACTOR = "Обмен с 1С";
-export const EXCHANGE_STUB_MESSAGE = "Обмен ещё не подключён";
 export const EXCHANGE_TIMEOUT_MS = 8000;
 export const AUTO_REFRESH_MS = 5000;
 
