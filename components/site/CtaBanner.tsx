@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { GridPattern } from "@/components/site/GridPattern";
+import { getCurrentUser, isApprovedPartner } from "@/lib/auth";
 import { COMPANY_INFO } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -12,12 +13,13 @@ type CtaBannerProps = {
   className?: string;
 };
 
-/** Финальный призыв: заявка на партнёрство и телефон отдела продаж. */
-export function CtaBanner({
+/** Финальный призыв: заявка на партнёрство (партнёру — переход в кабинет) и телефон отдела продаж. */
+export async function CtaBanner({
   title = "Подключитесь к партнёрскому кабинету",
   text = "Оставьте заявку — проверим компанию за рабочий день и откроем доступ к вашим ценам и остаткам склада.",
   className,
 }: CtaBannerProps) {
+  const partner = isApprovedPartner(await getCurrentUser());
   return (
     <section className={cn("container-page", className)}>
       <div className="relative overflow-hidden rounded-2xl bg-navy-900 px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
@@ -33,8 +35,8 @@ export function CtaBanner({
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <Button asChild variant="brand" size="xl">
-              <Link href="/register">
-                Стать партнёром
+              <Link href={partner ? "/portal" : "/register"}>
+                {partner ? "Перейти в кабинет" : "Стать партнёром"}
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>

@@ -49,8 +49,8 @@ export default async function HomePage() {
             </p>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Button asChild variant="brand" size="xl">
-                <Link href="/register">
-                  Стать партнёром
+                <Link href={discount !== null ? "/portal" : "/register"}>
+                  {discount !== null ? "Перейти в кабинет" : "Стать партнёром"}
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
@@ -224,8 +224,8 @@ export default async function HomePage() {
             </ul>
             <div>
               <Button asChild variant="brand" size="xl">
-                <Link href="/register">
-                  Получить доступ
+                <Link href={discount !== null ? "/portal" : "/register"}>
+                  {discount !== null ? "Открыть кабинет" : "Получить доступ"}
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
