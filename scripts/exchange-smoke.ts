@@ -6,12 +6,12 @@ import { connect, requireEnv } from "./_db";
 
 /*
  * Дымовой тест обмена с 1С (SPEC §7.2–7.3). Запускается против работающего сервера:
- *   npm run smoke:exchange -- http://localhost:3004
- * Базовый адрес: аргумент, переменная SMOKE_BASE_URL, по умолчанию http://localhost:3004.
+ *   npm run smoke:exchange -- http://localhost:3000
+ * Базовый адрес: аргумент, переменная SMOKE_BASE_URL, по умолчанию http://localhost:3000.
  * Скрипт сам создаёт тестовые данные и убирает их за собой; базу 1С оставляет в состоянии «доступна».
  */
 
-const BASE = (process.argv[2] ?? process.env.SMOKE_BASE_URL ?? "http://localhost:3004").replace(/\/+$/, "");
+const BASE = (process.argv[2] ?? process.env.SMOKE_BASE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 const ODATA = `${BASE}/api/1c/odata/standard.odata`;
 const USER_AGENT = `exchange-smoke/${randomUUID().slice(0, 8)}`;
 const UNKNOWN_UUID = "00000000-0000-4000-8000-000000000000";
