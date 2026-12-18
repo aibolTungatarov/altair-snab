@@ -99,4 +99,12 @@ npm run dev
 Переменные окружения — как в `.env.example`, кроме `DATABASE_URL` (нужна только локальным скриптам).
 `ONEC_BASE_URL` оставьте пустой: эмулятор работает на том же домене. Регион функций — `fra1` (`vercel.json`).
 
+## Материалы
+
+- [docs/screenshots](docs/screenshots) — 14 экранов 1440×900 @2x, 2 мобильных и `cover.png` 1600×900;
+- [docs/video/demo.mp4](docs/video/demo.mp4) — сквозной сценарий, 67 секунд;
+- [docs/pitch.md](docs/pitch.md) — три варианта текста отклика.
+
+![Главная страница](docs/screenshots/cover.png)
+
 Спецификация проекта — [docs/SPEC.md](docs/SPEC.md), заметки по этапам — [docs/handoff](docs/handoff).
