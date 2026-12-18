@@ -1,18 +1,20 @@
 import Link from "next/link";
+import { TriangleAlert } from "lucide-react";
 
-import { NavLink } from "@/components/shared/NavLink";
+import { OnecNav } from "@/components/onec/OnecNav";
 import { SignOutButton } from "@/components/shared/SignOutButton";
-import { ONEC_NAV } from "@/lib/constants";
 
 type OnecShellProps = {
   userName: string;
   /** Показать ссылку в админ-панель (для администратора). */
   showAdminLink?: boolean;
+  /** false — база «недоступна»: API обмена отвечает 503, в шапке показывается предупреждение. */
+  baseAvailable?: boolean;
   children: React.ReactNode;
 };
 
 /** Оболочка «Эмулятора 1С»: жёлтая шапка, панель разделов, плотная рабочая область (SPEC §6, §8). */
-export function OnecShell({ userName, showAdminLink = false, children }: OnecShellProps) {
+export function OnecShell({ userName, showAdminLink = false, baseAvailable = true, children }: OnecShellProps) {
   return (
     <div className="theme-onec flex min-h-dvh min-w-[1024px] flex-col">
       <header className="flex h-10 shrink-0 items-center gap-4 border-b border-onec-header-border bg-onec-header px-3">
@@ -38,19 +40,22 @@ export function OnecShell({ userName, showAdminLink = false, children }: OnecShe
         </div>
       </header>
 
-      <nav aria-label="Разделы 1С" className="flex h-9 shrink-0 items-end gap-0.5 border-b border-onec-panel-border bg-onec-panel px-2">
-        {ONEC_NAV.map((item) => (
-          <NavLink
-            key={item.href}
-            href={item.href}
-            exact={item.exact}
-            className="rounded-t-sm border border-b-0 border-transparent px-3 py-1.5 text-onec-text hover:bg-white/70"
-            activeClassName="border-onec-panel-border bg-white font-bold"
-          >
-            {item.label}
-          </NavLink>
-        ))}
-      </nav>
+      <OnecNav />
+
+      {baseAvailable ? null : (
+        <div
+          role="status"
+          className="flex shrink-0 items-center gap-2 border-b border-[#e0a3a3] bg-[#fde8e8] px-3 py-1.5 text-[#8a1f1f]"
+        >
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+          <span>
+            <b>База недоступна для обмена.</b> API отвечает 503, заказы с сайта не принимаются.
+          </span>
+          <Link href="/1c/settings" className="ml-1 text-onec-link underline underline-offset-2">
+            Включить
+          </Link>
+        </div>
+      )}
 
       <main className="flex-1 bg-white p-3">{children}</main>
 
