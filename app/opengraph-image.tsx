@@ -57,13 +57,12 @@ export default function OpengraphImage() {
         <div
           style={{
             position: "absolute",
-            right: -140,
-            bottom: -180,
-            width: 560,
-            height: 560,
-            borderRadius: 9999,
-            background: "radial-gradient(closest-side, rgba(249,115,22,0.45), rgba(249,115,22,0))",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 10,
             display: "flex",
+            background: BRAND,
           }}
         />
 

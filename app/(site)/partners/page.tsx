@@ -158,10 +158,11 @@ export default function PartnersPage() {
 
       {/* Шаги */}
       <section className="border-y bg-card">
-        <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="container-page grid grid-cols-1 *:min-w-0 gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <SectionHeading
             eyebrow="Подключение"
-            title="Четыре шага до первого заказа"
+            className="lg:sticky lg:top-24 lg:self-start"
+          title="Четыре шага до первого заказа"
             description={`Минимальная сумма заказа — ${formatMoney(COMPANY_FACTS.minOrder)}. Договор подписываем после одобрения заявки, можно через ЭДО.`}
           />
           <ol className="flex flex-col">
@@ -189,9 +190,10 @@ export default function PartnersPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="container-page grid scroll-mt-20 gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <section id="faq" className="container-page grid grid-cols-1 *:min-w-0 scroll-mt-20 gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <SectionHeading
           eyebrow="Вопросы"
+          className="lg:sticky lg:top-24 lg:self-start"
           title="Частые вопросы"
           description={
             <>

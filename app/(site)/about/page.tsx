@@ -40,7 +40,7 @@ export default function AboutPage() {
         description="«Альтаир Снаб» — оптовый поставщик электроинструмента, крепежа и расходных материалов. Работаем только с бизнесом: магазинами, строительными и монтажными компаниями."
       />
 
-      <section className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <section className="container-page grid grid-cols-1 *:min-w-0 gap-10 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="flex flex-col gap-5 text-base leading-relaxed text-foreground/85 sm:text-lg">
           <h2 className="text-[28px] leading-tight font-extrabold text-navy-900 sm:text-4xl">Наша история</h2>
           <p>
@@ -104,7 +104,7 @@ export default function AboutPage() {
           title="Товар есть — и уезжает в тот же день"
           description={`Склад на ${COMPANY_INFO.warehouseAddress.replace("г. Казань, ", "")} работает с понедельника по субботу. Остатки в каталоге и в кабинете обновляются из 1С.`}
         />
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div className="mt-10 grid grid-cols-1 *:min-w-0 gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <WarehousePlan className="h-auto w-full" />
           <ul className="grid gap-3 sm:grid-cols-2">
             {LOGISTICS.map((item) => (
@@ -138,9 +138,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <section className="container-page grid grid-cols-1 *:min-w-0 gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <SectionHeading
           eyebrow="Реквизиты"
+          className="lg:sticky lg:top-24 lg:self-start"
           title="Юридическая информация"
           description="Эти данные нужны для договора поставки и платёжных документов. Компания вымышленная — реквизиты придуманы для демонстрации."
         />

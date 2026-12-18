@@ -4,7 +4,7 @@ export default function ProductLoading() {
   return (
     <div className="container-page py-8 sm:py-12" aria-busy="true" aria-label="Загрузка товара">
       <Skeleton className="h-4 w-64" />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+      <div className="mt-6 grid grid-cols-1 *:min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
         <Skeleton className="aspect-square w-full rounded-2xl" />
         <div className="flex flex-col gap-4">
           <Skeleton className="h-5 w-48" />

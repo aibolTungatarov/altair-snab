@@ -29,7 +29,7 @@ export default function ContactsPage() {
         description="Позвоните в отдел продаж или оставьте сообщение — ответим в течение рабочего дня. Партнёрам удобнее писать менеджеру из кабинета."
       />
 
-      <section className="container-page grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+      <section className="container-page grid grid-cols-1 *:min-w-0 gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
         <div className="flex flex-col gap-6">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <li className="flex items-start gap-4 rounded-xl border bg-card p-5">
@@ -111,9 +111,10 @@ export default function ContactsPage() {
         </div>
       </section>
 
-      <section className="container-page grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <section className="container-page grid grid-cols-1 *:min-w-0 gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <SectionHeading
           eyebrow="Реквизиты"
+          className="lg:sticky lg:top-24 lg:self-start"
           title="Реквизиты для договора"
           description="Компания вымышленная: реквизиты придуманы для демонстрации и не принадлежат реальной организации."
         />

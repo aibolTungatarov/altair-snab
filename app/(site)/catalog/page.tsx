@@ -43,6 +43,34 @@ function catalogHref(filters: CatalogFilters, patch: Partial<CatalogFilters>): s
   return query ? `/catalog?${query}` : "/catalog";
 }
 
+function CompactPartnerHint({ user, discount }: { user: CurrentUser | null; discount: number | null }) {
+  if (discount !== null) {
+    return (
+      <p className="rounded-lg border border-success/20 bg-success-soft px-3 py-2.5 text-sm text-success">
+        Цены с вашей скидкой {formatPercent(discount)}.{" "}
+        <Link href="/portal/catalog" className="font-semibold text-link hover:underline">
+          Заказать в кабинете
+        </Link>
+      </p>
+    );
+  }
+  return (
+    <p className="flex items-center gap-2.5 rounded-lg border border-brand/25 bg-brand-soft px-3 py-2.5 text-sm text-foreground/80">
+      <BadgePercent className="size-4 shrink-0 text-brand-hover" aria-hidden="true" />
+      <span>
+        Партнёрам — специальные цены.{" "}
+        {user ? (
+          "Появятся после одобрения заявки."
+        ) : (
+          <Link href="/register" className="font-semibold text-link hover:underline">
+            Стать партнёром
+          </Link>
+        )}
+      </span>
+    </p>
+  );
+}
+
 function PartnerHint({ user, discount }: { user: CurrentUser | null; discount: number | null }) {
   if (discount !== null) {
     return (
@@ -153,7 +181,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
         </ul>
       </nav>
 
-      <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[248px_1fr]">
+      <div className="mt-6 grid grid-cols-1 *:min-w-0 gap-8 lg:mt-10 lg:grid-cols-[248px_1fr]">
         <aside className="hidden flex-col gap-6 lg:flex">
           <nav aria-label="Категории">
             <p className="mb-2 px-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">Категории</p>
@@ -201,7 +229,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
           />
 
           <div className="lg:hidden">
-            <PartnerHint user={user} discount={discount} />
+            <CompactPartnerHint user={user} discount={discount} />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -223,7 +251,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
           </div>
 
           {products.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
               {products.map((product) => (
                 <li key={product.id}>
                   <ProductCard product={product} discountPercent={discount} />

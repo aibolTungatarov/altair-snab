@@ -11,7 +11,7 @@ export default function CatalogLoading() {
           <Skeleton key={i} className="h-9 w-32 shrink-0 rounded-full" />
         ))}
       </div>
-      <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[248px_1fr]">
+      <div className="mt-6 grid grid-cols-1 *:min-w-0 gap-8 lg:mt-10 lg:grid-cols-[248px_1fr]">
         <div className="hidden flex-col gap-2 lg:flex">
           {Array.from({ length: 7 }, (_, i) => (
             <Skeleton key={i} className="h-10 w-full" />
@@ -21,7 +21,7 @@ export default function CatalogLoading() {
         <div className="flex flex-col gap-5">
           <Skeleton className="h-[70px] w-full rounded-xl" />
           <Skeleton className="h-5 w-48" />
-          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
             {Array.from({ length: 6 }, (_, i) => (
               <div key={i} className="flex flex-col gap-3 rounded-xl border bg-card p-2">
                 <Skeleton className="aspect-[4/3] w-full rounded-lg" />

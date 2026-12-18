@@ -85,7 +85,7 @@ export function CatalogToolbar({ q, sort, inStock, sorts }: CatalogToolbarProps)
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Название или артикул, например AS-DR-1850"
+          placeholder="Название или артикул"
           autoComplete="off"
           enterKeyHint="search"
           className="h-11 pr-10 pl-9 [&::-webkit-search-cancel-button]:hidden"

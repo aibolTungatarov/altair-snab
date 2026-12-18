@@ -28,7 +28,7 @@ export function SectionHeading({
     <div
       className={cn(
         "flex flex-col gap-5",
-        align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
+        align === "center" ? "items-center text-center" : action ? "md:flex-row md:items-end md:justify-between" : "items-start",
         className,
       )}
     >

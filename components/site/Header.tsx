@@ -29,12 +29,12 @@ export async function Header() {
     <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="container-page flex h-16 items-center gap-4 lg:gap-8">
         <Logo />
-        <nav aria-label="Основное меню" className="hidden h-full items-stretch gap-1 md:flex">
+        <nav aria-label="Основное меню" className="hidden h-full items-stretch gap-1 lg:flex">
           {SITE_NAV.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}
-              className="relative flex items-center px-3 text-sm font-medium text-muted-foreground transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent hover:text-foreground focus-visible:text-foreground focus-visible:after:bg-ring"
+              className="relative flex items-center px-3 text-sm whitespace-nowrap font-medium text-muted-foreground transition-colors outline-none after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent hover:text-foreground focus-visible:text-foreground focus-visible:after:bg-ring"
               activeClassName="text-navy-900 after:bg-brand"
             >
               {item.label}
@@ -42,17 +42,19 @@ export async function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 md:flex">
-          <a
-            href={COMPANY_INFO.phoneHref}
-            className="mr-2 hidden items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-navy-900 transition-colors hover:text-brand-hover xl:inline-flex"
-          >
-            <Phone className="size-4 text-brand" aria-hidden="true" />
-            {COMPANY_INFO.phone}
-          </a>
+        <div className="ml-auto hidden items-center gap-2 lg:flex">
+          {user ? null : (
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="mr-2 hidden items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-navy-900 transition-colors hover:text-brand-hover xl:inline-flex"
+            >
+              <Phone className="size-4 text-brand" aria-hidden="true" />
+              {COMPANY_INFO.phone}
+            </a>
+          )}
           {user ? (
             <>
-              <span className="hidden max-w-44 truncate text-sm text-muted-foreground lg:block" title={accountCaption(user)}>
+              <span className="hidden max-w-48 truncate text-sm text-muted-foreground xl:block" title={accountCaption(user)}>
                 {accountCaption(user)}
               </span>
               <Button asChild>
@@ -75,7 +77,7 @@ export async function Header() {
           )}
         </div>
 
-        <div className="ml-auto md:hidden">
+        <div className="ml-auto lg:hidden">
           <MobileNavSheet title="Меню" side="right" header={<Logo size="sm" />}>
             <nav aria-label="Основное меню" className="flex flex-col gap-1">
               <NavLink

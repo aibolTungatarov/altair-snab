@@ -34,7 +34,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-navy-900 text-white">
         <GridPattern />
         <div className="pointer-events-none absolute -top-40 right-[-10%] size-[520px] rounded-full bg-navy-700/40 blur-3xl" aria-hidden="true" />
-        <div className="container-page relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+        <div className="container-page relative grid grid-cols-1 *:min-w-0 items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
           <div className="flex flex-col items-start gap-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
               <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
@@ -199,7 +199,7 @@ export default async function HomePage() {
       {/* Превью кабинета */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
         <GridPattern />
-        <div className="container-page relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.3fr] lg:gap-14">
+        <div className="container-page relative grid grid-cols-1 *:min-w-0 items-center gap-12 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.3fr] lg:gap-14">
           <div className="flex flex-col gap-6">
             <SectionHeading
               tone="light"
@@ -254,7 +254,7 @@ export default async function HomePage() {
             </Button>
           }
         />
-        <ul className="mt-10 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {popular.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} discountPercent={discount} />

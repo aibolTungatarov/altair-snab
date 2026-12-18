@@ -60,7 +60,11 @@ export function LeadForm() {
 
   if (success) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-xl border border-success/25 bg-success-soft p-6" role="status">
+      <div
+        ref={(node) => node?.scrollIntoView({ block: "center", behavior: "smooth" })}
+        className="flex flex-col items-start gap-4 rounded-xl border border-success/25 bg-success-soft p-6"
+        role="status"
+      >
         <span className="flex size-12 items-center justify-center rounded-full bg-white text-success">
           <CircleCheck className="size-6" aria-hidden="true" />
         </span>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ExternalLink, Lock, PackageCheck, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Lock, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 
 import { Money } from "@/components/shared/Money";
 import { ProductImage } from "@/components/shared/ProductImage";
@@ -50,7 +50,7 @@ function PriceBlock({ product, user }: { product: ProductWithCategory; user: Cur
         <Button asChild size="xl" className="w-full sm:w-fit">
           <Link href={`/portal/catalog?q=${encodeURIComponent(product.sku)}`}>
             Открыть в кабинете
-            <ExternalLink aria-hidden="true" />
+            <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
       </div>
@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
         ) : null}
       </nav>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+      <div className="mt-6 grid grid-cols-1 *:min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <ProductImage
             categorySlug={product.category?.slug}
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
             name={product.name}
             label={product.brand}
             size="lg"
-            className="max-h-[520px] border"
+            className="aspect-[4/3] max-h-[520px] border lg:aspect-square"
           />
         </div>
 
@@ -167,15 +167,15 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
           <ul className="grid gap-3 text-sm sm:grid-cols-3">
             <li className="flex items-start gap-2.5 rounded-lg border bg-card p-3">
               <Truck className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden="true" />
-              <span>Отгрузка в день заказа, если оформить до {COMPANY_FACTS.shipmentCutoff}</span>
+              <span>Отгрузка в день заказа до {COMPANY_FACTS.shipmentCutoff}</span>
             </li>
             <li className="flex items-start gap-2.5 rounded-lg border bg-card p-3">
               <PackageCheck className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden="true" />
-              <span>Со склада в Казани, остатки обновляются из 1С</span>
+              <span>Остатки склада обновляются из 1С</span>
             </li>
             <li className="flex items-start gap-2.5 rounded-lg border bg-card p-3">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-navy-700" aria-hidden="true" />
-              <span>Гарантия производителя и закрывающие документы</span>
+              <span>Гарантия и закрывающие документы</span>
             </li>
           </ul>
 
@@ -219,7 +219,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
               </Link>
             ) : null}
           </div>
-          <ul className="mt-6 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {related.map((item) => (
               <li key={item.id}>
                 <ProductCard product={item} discountPercent={discount} />

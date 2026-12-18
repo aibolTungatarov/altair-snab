@@ -26,7 +26,7 @@ export function ProductCard({ product, discountPercent, className }: ProductCard
         className,
       )}
     >
-      <div className="p-2 pb-0">
+      <div className="p-1.5 pb-0 sm:p-2 sm:pb-0">
         <ProductImage
           categorySlug={product.category?.slug}
           icon={product.category?.icon}
@@ -36,27 +36,27 @@ export function ProductCard({ product, discountPercent, className }: ProductCard
           className="rounded-lg transition-transform duration-300 group-hover:scale-[1.015]"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-2.5 p-3 sm:gap-3 sm:p-4">
         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="truncate">{product.category?.name}</span>
+          <span className="hidden truncate sm:inline">{product.category?.name}</span>
           <span className="tabular shrink-0 font-mono text-[11px]">{product.sku}</span>
         </div>
-        <h3 className="line-clamp-2 min-h-[2.75rem] font-sans text-[15px] leading-snug font-semibold text-foreground group-hover:text-navy-700">
+        <h3 className="line-clamp-3 min-h-[3.75rem] font-sans text-[13px] sm:line-clamp-2 sm:min-h-[2.75rem] sm:text-[15px] leading-snug font-semibold text-foreground group-hover:text-navy-700">
           {product.name}
         </h3>
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-dashed pt-3">
+        <div className="mt-auto flex flex-col gap-2 border-t border-dashed pt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
           <div className="flex flex-col gap-0.5">
             {hasDiscount ? (
               <>
                 <span className="text-[11px] text-muted-foreground">
                   РРЦ <Money value={product.base_price} strike muted />
                 </span>
-                <Money value={partnerPrice(product.base_price, discountPercent)} className="text-lg font-bold text-navy-900" />
+                <Money value={partnerPrice(product.base_price, discountPercent)} className="text-base font-bold text-navy-900 sm:text-lg" />
               </>
             ) : (
               <>
                 <span className="text-[11px] text-muted-foreground">РРЦ</span>
-                <Money value={product.base_price} className="text-lg font-bold text-navy-900" />
+                <Money value={product.base_price} className="text-base font-bold text-navy-900 sm:text-lg" />
               </>
             )}
           </div>
