@@ -92,7 +92,8 @@ npm run dev
 | `npm run check:rls` | политики доступа под гостем и партнёром |
 | `npm run smoke:exchange -- <адрес>` | 45 проверок контракта обмена |
 | `npm run e2e:demo -- <адрес>` | сквозной сценарий в браузере (нужен Google Chrome) |
-| `npm run screenshots`, `npm run demo:video` | материалы в `docs/screenshots` и `docs/video` |
+| `npm run screenshots` | скриншоты в `docs/screenshots` |
+| `npm run video:record`, `video:compose`, `video:frames` | демо-ролик, см. [docs/video/README.md](docs/video/README.md) |
 
 После `e2e:demo` верните демо-данные командой `npm run db:reset`.
 
@@ -104,7 +105,8 @@ npm run dev
 ## Материалы
 
 - [docs/screenshots](docs/screenshots) — 14 экранов 1440×900 @2x, 2 мобильных и `cover.png` 1600×900;
-- [docs/video/demo.mp4](docs/video/demo.mp4) — сквозной сценарий, 67 секунд;
+- [docs/video/altair-demo-1080p.mp4](docs/video/altair-demo-1080p.mp4) — смонтированный ролик, 2:44;
+- [docs/video/altair-demo-vertical.mp4](docs/video/altair-demo-vertical.mp4) — вертикальная версия, 0:38;
 - [docs/pitch.md](docs/pitch.md) — три варианта текста отклика.
 
 ![Главная страница](docs/screenshots/cover.png)

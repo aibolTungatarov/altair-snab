@@ -16,7 +16,9 @@
     "smoke:exchange": "tsx scripts/exchange-smoke.ts",
     "e2e:demo": "node e2e/demo.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "demo:video": "node scripts/demo-video.mjs"
+    "video:record": "node scripts/video/record.mjs",
+    "video:compose": "node scripts/video/compose.mjs",
+    "video:frames": "node scripts/video/frames.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
