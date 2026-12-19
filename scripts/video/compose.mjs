@@ -43,7 +43,7 @@ async function png(name, width, height, html) {
 }
 
 const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const backdrop = (w, h) =>
+const backdrop = (w) =>
   `<div style="position:absolute;inset:0;background:radial-gradient(1200px 700px at 85% 0%,#1d4573 0%,rgba(29,69,115,0) 60%),radial-gradient(900px 600px at 0% 100%,#173a63 0%,rgba(23,58,99,0) 60%),linear-gradient(160deg,#0F2A4A 0%,#0a1c33 100%)"></div>
    <div style="position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:${Math.round(w / 32)}px ${Math.round(w / 32)}px"></div>`;
 
@@ -68,7 +68,7 @@ function frameHtml(w, h, slots, extra = "") {
       return `<div style="position:absolute;${box}"></div>${chrome}`;
     })
     .join("");
-  return `${mask}<div style="position:absolute;inset:0;mask:url(#holes);-webkit-mask:url(#holes)">${backdrop(w, h)}${windows}${extra}</div>`;
+  return `${mask}<div style="position:absolute;inset:0;mask:url(#holes);-webkit-mask:url(#holes)">${backdrop(w)}${windows}${extra}</div>`;
 }
 
 function captionHtml(w, h, text, style) {
@@ -85,7 +85,7 @@ function captionHtml(w, h, text, style) {
 
 function cardHtml(w, h, { kicker, title, lines, big }) {
   const unit = w > h ? w / 1700 : w / 800;
-  return `${backdrop(w, h)}
+  return `${backdrop(w)}
   <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 ${Math.round(w * 0.09)}px;color:#fff">
     <div style="display:flex;align-items:center;gap:${18 * unit}px;margin-bottom:${40 * unit}px">
       <div style="width:${64 * unit}px;height:${64 * unit}px;border-radius:${16 * unit}px;background:#fff;display:flex;align-items:center;justify-content:center">
@@ -300,7 +300,6 @@ function slice(scene, from, to = scene.duration) {
 async function buildVertical() {
   const canvas = [1080, 1920];
   const caption = { bottom: 120, size: 44, maxWidth: 960 };
-  const titleStyle = { left: 60, bottom: 1700, size: 60 };
   const phoneSlot = { x: 165, y: 250, w: 750, h: 1623 };
   const phone = await png("frame-vphone", 1080, 1920, frameHtml(1080, 1920, [{ ...phoneSlot, r: 56, phone: true }]));
   const wide = (label, h) => png(`frame-vwide-${label.length}`, 1080, 1920,
